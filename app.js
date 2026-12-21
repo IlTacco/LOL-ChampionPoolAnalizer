@@ -1564,14 +1564,14 @@ class App {
           this.hideTooltip();
         });
 
-        // Click on matrix cell opens YouTube video search: [Campione Pool] Top vs [Campione Avversario]
+        // Click on matrix cell opens YouTube video search: [Campione Pool] [Corsia] vs [Campione Avversario] challenger replays
         td.addEventListener('click', () => {
           const lane = (this.currentRole || 'top').toLowerCase() === 'adc'
             ? 'ADC'
             : (this.currentRole || 'top').toLowerCase() === 'supp'
             ? 'Support'
             : ((this.currentRole || 'top').charAt(0).toUpperCase() + (this.currentRole || 'top').slice(1));
-          const query = `${myChamp.name} ${lane} vs ${enemy.name}`;
+          const query = `${myChamp.name} ${lane} vs ${enemy.name} challenger replays`;
           const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
           window.open(url, '_blank', 'noopener,noreferrer');
           this.showToast(`Ricerca video: "${query}" su YouTube`);
